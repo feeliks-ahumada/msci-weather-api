@@ -41,6 +41,8 @@ func Migrate(db *sql.DB) error {
 
 		CREATE INDEX IF NOT EXISTS idx_weather_events_event_time
 			ON weather_events(event_time DESC);
+
+		ALTER TABLE weather_events REPLICA IDENTITY FULL;
 	`)
 	return err
 }
